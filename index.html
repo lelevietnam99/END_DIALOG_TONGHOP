@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <title>Tổng Hợp Bài Viết Tiếng Anh (DAY 1 - DAY 100) - Vũ Trụ Tiếng Anh</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: #f0f4f8;
+      background-color: #050714;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 40px 20px;
+      line-height: 1.6;
+    }
+
+    /* Hiệu ứng nền vũ trụ (Space Background) */
+    .space-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background:
+        radial-gradient(circle at 15% 25%, rgba(76, 29, 149, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(14, 116, 144, 0.3) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, #090d24 0%, #03040b 100%);
+      overflow: hidden;
+    }
+
+    .stars {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: transparent;
+      box-shadow:
+        120px 80px #fff, 340px 210px #a5f3fc, 560px 90px #fff, 780px 320px #e9d5ff,
+        920px 150px #fff, 1150px 410px #bae6fd, 1320px 90px #fff, 210px 480px #fff,
+        430px 620px #fde047, 670px 510px #fff, 890px 680px #c4b5fd, 1080px 540px #fff,
+        140px 790px #fff, 390px 850px #bae6fd, 620px 760px #fff, 850px 890px #fff,
+        1240px 780px #e9d5ff, 1450px 630px #fff, 70px 310px #fff, 490px 370px #fff;
+      animation: twinkle 4s infinite alternate;
+    }
+
+    .stars::after {
+      content: "";
+      position: absolute;
+      top: 150px;
+      left: 200px;
+      width: 1.5px;
+      height: 1.5px;
+      background: transparent;
+      box-shadow:
+        180px 120px #fff, 410px 290px #fff, 630px 140px #a5f3fc, 840px 380px #fff,
+        1010px 190px #fff, 1210px 460px #fff, 270px 530px #e9d5ff, 510px 680px #fff,
+        740px 570px #fff, 960px 720px #bae6fd, 1170px 590px #fff, 190px 840px #fff;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.4; }
+      100% { opacity: 1; }
+    }
+
+    /* Container chính */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.1);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .title-badge {
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      color: #090d24;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 7px 20px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.45);
+    }
+
+    .stats-badge {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #4ade80;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+    }
+
+    /* Thanh tìm kiếm */
+    .search-bar {
+      margin-bottom: 26px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.75);
+      color: #ffffff;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+    }
+
+    .search-input::placeholder {
+      color: #94a3b8;
+    }
+
+    /* Lưới danh sách DAY 1 -> DAY 100 */
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 14px;
+    }
+
+    .day-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #f8fafc;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 1.02rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .day-link:hover {
+      transform: translateY(-3px);
+      background: rgba(56, 189, 248, 0.16);
+      border-color: #38bdf8;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 12px rgba(56, 189, 248, 0.25);
+      color: #7dd3fc;
+    }
+
+    .leaf-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: #4ade80;
+    }
+
+    .leaf-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #94a3b8;
+      padding: 32px 16px;
+      font-size: 1rem;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Nền vũ trụ -->
+  <div class="space-bg">
+    <div class="stars"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <span class="title-badge">ENG DIALOG · DAY 1 – DAY 100</span>
+      <span class="stats-badge" id="totalCounter">Tổng cộng: 100 bài</span>
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        id="daySearch"
+        class="search-input"
+        placeholder="Tìm nhanh theo số ngày (ví dụ: 1, 24, 100 hoặc DAY 15)..."
+        aria-label="Tìm kiếm bài học theo ngày"
+      />
+    </div>
+
+    <div class="days-grid" id="daysGrid"></div>
+    <div class="empty-state" id="emptyState">Không tìm thấy bài học phù hợp.</div>
+  </div>
+
+  <script>
+    const LEAF_SVG = `
+      <span class="leaf-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22l1-2.3A4.49 4.49 0 0 0 8 20C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8z"/>
+        </svg>
+      </span>
+    `;
+
+    const daysGrid = document.getElementById('daysGrid');
+    const searchInput = document.getElementById('daySearch');
+    const totalCounter = document.getElementById('totalCounter');
+    const emptyState = document.getElementById('emptyState');
+
+    const linksData = [];
+    for (let id = 1; id <= 100; id++) {
+      const label = `DAY ${id}`;
+      const url = `https://lelevietnam99.github.io/ENG_DIALOG_DAY${id}/`;
+      linksData.push({ id, label, url });
+
+      const anchor = document.createElement('a');
+      anchor.className = 'day-link';
+      anchor.href = url;
+      anchor.target = '_blank';
+      anchor.rel = 'noopener noreferrer';
+      anchor.dataset.search = `${id} day ${id}`.toLowerCase();
+      anchor.innerHTML = `${LEAF_SVG}<span>${label}</span>`;
+      daysGrid.appendChild(anchor);
+    }
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      const items = daysGrid.querySelectorAll('.day-link');
+      items.forEach((item) => {
+        const match = !q || item.dataset.search.includes(q);
+        item.style.display = match ? 'flex' : 'none';
+        if (match) visibleCount++;
+      });
+
+      totalCounter.textContent = `Hiển thị: ${visibleCount} / 100 bài`;
+      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
