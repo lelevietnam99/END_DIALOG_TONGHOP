@@ -248,7 +248,31 @@
     const linksData = [];
     for (let id = 1; id <= 100; id++) {
       const label = `DAY ${id}`;
-      const url = `https://lelevietnam99.github.io/ENG_DIALOG_DAY${id}/`;
+      let url = `https://lelevietnam99.github.io/ENG_DIALOG_DAY${id}/`;
+      if (id === 2) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
+      if (id === 3) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
+      if (id === 4) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
+      if (id === 5) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
+      if (id === 6) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
+      if (id === 7) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
+      if (id === 8) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
+      if (id === 11) {
+        url = `https://lelevietnam99.github.io/END_DIALOG_DAY${id}/`;
+      }
       linksData.push({ id, label, url });
 
       const anchor = document.createElement('a');
